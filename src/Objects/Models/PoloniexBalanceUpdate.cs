@@ -19,9 +19,10 @@ namespace Poloniex.Net.Objects.Models
         public string AccountType { get; set; } = string.Empty;
 
         /// <summary>
-        /// There are 7 different types of events: "place_order", "canceled_order","match_order", "transfer_in", "transfer_out", "deposit","withdraw"
+        /// There are 7 different types of events: "place_order", "canceled_order","match_order", "transfer_in", "transfer_out", "deposit","withdraw".
+        /// The stream sends them in upper case ("PLACE_ORDER", "CANCELED_ORDER"; observed 2026-12-02), the documentation lists them in lower case.
         /// </summary>
-        [JsonPropertyName("event_type")]
+        [JsonPropertyName("eventType")]
         public string EventType { get; set; } = string.Empty;
 
         [JsonPropertyName("available")]
